@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rafik Assubhan – Freelance Web Developer & Student building modern professional websites">
+<title>About a Rafik Assubhan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0b0b;
+  --card:#141414;
+  --accent:#25D366;
+  --accent2:#E1306C;
+  --text:#ffffff;
+  --muted:#b3b3b3;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text)}
+
+header{
+  position:fixed;top:0;width:100%;
+  background:rgba(11,11,11,.75);
+  backdrop-filter:blur(12px);
+  z-index:999;
+}
+nav{
+  max-width:1200px;margin:auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 30px;
+}
+nav a{margin-left:25px;font-weight:500;color:var(--muted)}
+nav a:hover{color:#fff}
+
+section{max-width:1200px;margin:auto;padding:120px 30px}
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center
+}
+.hero h1{font-size:56px;line-height:1.2}
+.hero span{color:var(--accent)}
+.hero p{margin:20px 0;max-width:600px;color:var(--muted)}
+
+.btn{
+  display:inline-block;padding:14px 30px;
+  border-radius:30px;font-weight:600;
+  margin-right:15px;margin-top:20px
+}
+.wa{background:var(--accent);color:#000}
+.ig{background:var(--accent2)}
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:30px;
+  transition:.4s
+}
+.card:hover{transform:translateY(-8px)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px
+}
+
+h2{font-size:36px;margin-bottom:20px}
+small{color:var(--muted)}
+
+input,textarea{
+  width:100%;padding:14px;margin-top:12px;
+  background:#1f1f1f;border:none;border-radius:10px;
+  color:#fff
+}
+
+button{
+  margin-top:15px;padding:14px;
+  border:none;border-radius:30px;
+  background:var(--accent);font-weight:700;cursor:pointer
+}
+
+.faq-q{cursor:pointer;font-weight:600}
+.faq-a{display:none;margin-top:10px;color:var(--muted)}
+
+footer{
+  text-align:center;padding:40px;color:var(--muted)
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.active{opacity:1;transform:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<strong>Rafik Assubhan</strong>
+<div>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<section class="hero reveal">
+<h1>Building <span>Professional Websites</span><br>With Purpose & Precision</h1>
+<p>Hello, I’m Rafik Assubhan — an 18+ student and freelance web developer focused on creating modern, responsive, and conversion-driven websites for individuals and businesses.</p>
+<a class="btn wa" href="https://wa.me/6281331635631" target="_blank">Start a Project</a>
+<a class="btn ig" href="https://instagram.com/its.raafik" target="_blank">Instagram</a>
+</section>
+
+<section id="about" class="reveal">
+<h2>About Me</h2>
+<div class="card">
+<p>
+I am a freelance website developer and student who is actively pursuing a professional career in web development. 
+I specialize in crafting clean, modern, and scalable websites that reflect strong branding and clear user experience.
+My approach combines technical execution with strategic design to help clients build credibility and grow digitally.
+</p>
+</div>
+</section>
+
+<section id="services" class="reveal">
+<h2>Services</h2>
+<div class="grid">
+<div class="card">Personal & Portfolio Website</div>
+<div class="card">Business / UMKM Website</div>
+<div class="card">Landing Page & Sales Page</div>
+<div class="card">Organization / School Website</div>
+<div class="card">Website Optimization & Maintenance</div>
+</div>
+</section>
+
+<section id="faq" class="reveal">
+<h2>FAQ</h2>
+<div class="grid">
+<div class="card">
+<div class="faq-q">How long does a project take?</div>
+<div class="faq-a">Typically between 3–7 days depending on complexity.</div>
+</div>
+<div class="card">
+<div class="faq-q">Can I request a custom design?</div>
+<div class="faq-a">Yes. Every project can be fully customized.</div>
+</div>
+<div class="card">
+<div class="faq-q">Is the website mobile-friendly?</div>
+<div class="faq-a">Absolutely. All websites are responsive by default.</div>
+</div>
+<div class="card">
+<div class="faq-q">How do I get started?</div>
+<div class="faq-a">Simply fill out the form below or contact me via WhatsApp.</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<h2>Contact & Order</h2>
+<div class="card">
+<form onsubmit="sendWA();return false;">
+<input id="name" placeholder="Your Name" required>
+<input id="email" placeholder="Your Email" required>
+<textarea id="msg" rows="4" placeholder="Describe your project"></textarea>
+<button type="submit">Send via WhatsApp</button>
+</form>
+</div>
+</section>
+
+<footer>
+© 2026 Rafik Assubhan — Professional Web Developer
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+  reveals.forEach(r=>{
+    const top=r.getBoundingClientRect().top;
+    if(top<window.innerHeight-100) r.classList.add('active');
+  })
+})
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.onclick=()=>q.nextElementSibling.classList.toggle('active'),
+  q.onclick=()=>q.nextElementSibling.style.display=
+  q.nextElementSibling.style.display==='block'?'none':'block'
+})
+
+function sendWA(){
+const n=name.value,e=email.value,m=msg.value;
+const text=`Hello Rafik,%0AName: ${n}%0AEmail: ${e}%0AProject: ${m}`;
+window.open(`https://wa.me/6281331635631?text=${text}`,'_blank');
+}
+</script>
+
+</body>
+  </html>
